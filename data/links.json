@@ -1,0 +1,114 @@
+[
+  {
+    "id": "fake-money-uv-detector",
+    "video": "Fake money",
+    "product": "UV money detector with magnifier",
+    "category": "tools",
+    "amazonUrl": "https://www.amazon.com/dp/B0DRCSF23B?tag=resp3cz-20",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "kingston-nv3-1tb",
+    "video": "SSD idle writes",
+    "product": "Kingston NV3 1TB NVMe SSD",
+    "category": "ssd",
+    "amazonUrl": "https://www.amazon.com/dp/B0DBR3DZWG?tag=resp3cz-20",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "daikin-amihan-ftke35ava",
+    "video": "Inverter aircon",
+    "product": "Daikin Amihan FTKE35AVA 1.5HP",
+    "category": "appliance",
+    "amazonUrl": "",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "inplay-omniview-240",
+    "video": "AI and water",
+    "product": "Inplay Omniview 240 AIO cooler",
+    "category": "cooler",
+    "amazonUrl": "",
+    "date": "2026-12-16"
+  },
+  {
+    "id": "ugreen-l705-usb4",
+    "video": "USB-C cable",
+    "product": "UGREEN USB4 cable, 240W 40Gbps",
+    "category": "cable",
+    "amazonUrl": "https://www.amazon.com/dp/B0HHF28F1R?tag=resp3cz-20",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "kingston-fury-beast-ddr4-16gb",
+    "video": "Why RAM is expensive",
+    "product": "Kingston FURY Beast DDR4 16GB 3200",
+    "category": "ram",
+    "amazonUrl": "https://www.amazon.com/dp/B097K3WV9J?tag=resp3cz-20",
+    "date": "2026-12-15"
+  },
+  {
+    "id": "kingston-fury-beast-ddr5-16gb",
+    "video": "DDR1 to DDR5",
+    "product": "Kingston FURY Beast DDR5 16GB 5600",
+    "category": "ram",
+    "amazonUrl": "https://www.amazon.com/dp/B09N5WSSQD?tag=resp3cz-20",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "asus-tuf-b450m-plus",
+    "video": "Motherboard names",
+    "product": "ASUS TUF B450M-PLUS GAMING",
+    "category": "motherboard",
+    "amazonUrl": "https://www.amazon.com/dp/B07FKV3TVF?tag=resp3cz-20",
+    "date": "2026-12-22"
+  },
+  {
+    "id": "msi-rtx-5060-ti-shadow",
+    "video": "GPU names",
+    "product": "MSI RTX 5060 Ti 16G Shadow 2X OC",
+    "category": "gpu",
+    "amazonUrl": "https://www.amazon.com/dp/B0F8BR2H6Z?tag=resp3cz-20",
+    "date": "2026-12-26"
+  },
+  {
+    "id": "belkin-hdmi-21-av10175",
+    "video": "HDMI cable",
+    "product": "Belkin HDMI 2.1 cable, 2 m",
+    "category": "cable",
+    "amazonUrl": "https://www.amazon.com/dp/B075N83B9X?tag=resp3cz-20",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "anker-solix-c300-ac",
+    "video": "Solar setup",
+    "product": "Anker SOLIX C300 AC",
+    "category": "power",
+    "amazonUrl": "https://www.amazon.com/dp/B0D62GMQ3F?tag=resp3cz-20",
+    "date": "2027-01-01"
+  },
+  {
+    "id": "starlink-mini",
+    "video": "Starlink",
+    "product": "Starlink Mini",
+    "category": "network",
+    "amazonUrl": "https://www.amazon.com/dp/B0FMX5S83D?tag=resp3cz-20",
+    "date": "2027-01-02"
+  },
+  {
+    "id": "kingston-a400-480gb",
+    "video": "SSD 476GB",
+    "product": "Kingston A400 480GB SATA SSD",
+    "category": "ssd",
+    "amazonUrl": "https://www.amazon.com/dp/B01N0TQPQB?tag=resp3cz-20",
+    "date": "2026-12-13"
+  },
+  {
+    "id": "tempered-glass-galaxy-s21-s25",
+    "video": "Fingerprint screen",
+    "product": "Tempered glass for Galaxy S21–S25",
+    "category": "phone-accessory",
+    "amazonUrl": "https://www.amazon.com/dp/B0DLGMHDH7?tag=resp3cz-20",
+    "date": "2026-12-11"
+  }
+]

@@ -25,6 +25,7 @@ IMPORTMAP = '''  <script type="importmap">
 '''
 
 # slug '' = home. nav = label in the top nav (None = not listed), tab = label + icon in the mobile tab bar.
+# lite=True: no app scripts, dialogs or Basket (a plain, fast page); lang = 'en' for the English pages (default Taglish).
 PAGES = [
     dict(name='home', slug='', nav=None, tab='Home',
          title='PC Builder Philippines: budget PC build + compatibility check · ReSpecz',
@@ -54,6 +55,11 @@ PAGES = [
          title='Affiliate disclosure · ReSpecz PC Builder',
          og_title='Paano kumikita ang ReSpecz PC Builder',
          description='Paano gumagana ang Shopee affiliate links sa site, saan galing ang presyo, at bakit gabay lang ang compatibility check.'),
+    # "link in bio" for the English Shorts/Reels: reached from the videos only, so no nav or tab
+    dict(name='links', slug='links/', nav=None, tab=None, lite=True, lang='en', og_image='home',
+         title='Products from our videos · ReSpecz',
+         og_title='Products from ReSpecz videos',
+         description='The products featured in ReSpecz tech explainer videos, with a link to each one on Amazon.'),
 ]
 
 SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{}</svg>'
@@ -69,7 +75,11 @@ TAB_ICONS = {
 
 import hashlib
 import json
+import re
+import sys
 from datetime import datetime, timedelta, timezone
+
+import links_page   # tools/links_page.py: the /links/ product cards
 
 SOCIAL = ['https://www.facebook.com/1378136052056179', 'https://www.tiktok.com/@resp3cz']
 NOINDEX = {'disclosure'}   # thin legal page: reachable, but kept out of search results
@@ -99,7 +109,8 @@ def ld_json(page):
 
 
 def robots_meta(page):
-    return '  <meta name="robots" content="noindex, follow">\n' if page['name'] in NOINDEX else ''
+    hidden = page['name'] in NOINDEX or page.get('preview')
+    return '  <meta name="robots" content="noindex, follow">\n' if hidden else ''
 
 
 def write_robots_and_sitemap():
@@ -161,8 +172,30 @@ def render(page):
         f'    <a href="{root}{p["slug"]}"{current(p)}>{SVG.format(TAB_ICONS[p["name"]])}<span>{p["tab"]}</span></a>'
         for p in PAGES if p['tab'])
     out = (SITE / 'layout.html').read_text()
+    english = page.get('lang') == 'en'
+    # <!--app--> … <!--/app--> holds the Basket, dialogs and app scripts: dropped on lite pages. <!--tabs--> is the
+    # Taglish mobile tab bar: dropped on lite English pages. Elsewhere only the marker lines are removed.
+    dropped = (['app'] if page.get('lite') else []) + (['tabs'] if page.get('lite') and english else [])
+    for block in dropped:
+        out = re.sub(rf'^[ \t]*<!--{block}-->\n.*?^[ \t]*<!--/{block}-->\n', '', out, flags=re.S | re.M)
+    out = re.sub(r'^[ \t]*<!--/?(app|tabs)-->\n', '', out, flags=re.M)
+    main = (SITE / 'pages' / f'{page["name"]}.html').read_text().rstrip('\n') + '\n'
+    if page['name'] == 'links':
+        main = main.replace('{{links_list}}', links_page.list_html(links_page.load(), preview=page.get('preview', False)))
+        if page.get('preview'):
+            main = PREVIEW_BANNER + main
     fields = {
         'page': page['name'],
+        'lang': 'en' if english else 'fil',
+        'locale': 'en_US' if english else 'fil_PH',
+        'og_image': page.get('og_image', page['name']),
+        # shell text: English pages are the plain ReSpecz brand (not the PC Builder app), in English
+        'skip': 'Skip to content' if english else 'Lumaktaw sa content',
+        'brand_label': 'ReSpecz, home' if english else 'ReSpecz PC Builder, home',
+        'brand_sub': '' if english else ' <span class="brand-sub">PC Builder</span>',
+        'nav_label': 'Pages' if english else 'Mga page',
+        # lite pages have no app.js to fill in the year, so it is written at build time
+        'year': str((datetime.now(timezone.utc) + timedelta(hours=8)).year) if page.get('lite') else '',
         'title': page['title'],
         'og_title': page['og_title'],
         'description': page['description'],
@@ -171,8 +204,9 @@ def render(page):
         'head_extra': robots_meta(page) + ld_json(page) + (IMPORTMAP if page['name'] == 'home' else ''),
         'nav_links': nav_links,
         'tabbar': tabbar,
-        'main': (SITE / 'pages' / f'{page["name"]}.html').read_text().rstrip('\n') + '\n',
-        'disclosure': '' if page['name'] == 'disclosure' else (SITE / 'disclosure.html').read_text(),
+        'main': main,
+        # the links page carries its own English Amazon disclosure line
+        'disclosure': '' if page['name'] in ('disclosure', 'links') else (SITE / 'disclosure.html').read_text(),
         'dialogs': (SITE / 'dialogs.html').read_text(),
     }
     for k, v in fields.items():
@@ -185,7 +219,22 @@ def render(page):
     return out
 
 
+PREVIEW_BANNER = '    <p class="links-preview">PREVIEW: every item shown, buttons go nowhere (#preview). Not the live page.</p>\n'
+
+
+def write_links_preview():
+    """Review copy of /links/ with all items visible and fake '#preview' hrefs. Written to links/preview/,
+    which is gitignored, so it never reaches the live site or the sitemap."""
+    page = dict(next(p for p in PAGES if p['name'] == 'links'), slug='links/preview/', preview=True)
+    dest = ROOT / page['slug'] / 'index.html'
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(render(page))
+    print('wrote', dest.relative_to(ROOT), '(preview only, not deployed)')
+
+
 def main():
+    if '--preview-links' in sys.argv[1:]:
+        return write_links_preview()
     for page in PAGES:
         dest = ROOT / page['slug'] / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)

@@ -6,3 +6,6 @@ __pycache__/
 .env.local
 .env
 .wrangler/
+
+# review copy of /links/ with every item visible (python3 tools/pages.py --preview-links)
+links/preview/

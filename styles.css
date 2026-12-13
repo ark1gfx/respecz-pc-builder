@@ -2068,3 +2068,39 @@ p, li { text-wrap: pretty; }
 .tsf-area { grid-template-columns: minmax(0, 1fr); }
 .tsf-area > * { min-width: 0; max-width: 100%; justify-self: center; text-align: center; overflow-wrap: anywhere; hyphens: auto; }
 
+
+/* ---------- link in bio (/links/): a thumbnail grid of products for phone viewers from the videos ---------- */
+.page-links { gap: 0; }
+.links { max-width: 960px; width: 100%; margin: 0 auto; gap: 12px; padding-top: 16px; }
+.links > :is(.lk-empty, .links-pc, .links-disclosure) { width: 100%; max-width: 560px; justify-self: center; }
+.links-head { gap: 4px; }
+.links-head h1 { font-size: clamp(1.5rem, 6.5vw, 2.2rem); }
+.links-head p { font-size: 0.95rem; }
+.links-note { margin: 0; text-align: center; color: var(--ink-mid); font-size: 0.8rem; }
+.lk-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (min-width: 640px) { .lk-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+@media (min-width: 1000px) { .lk-list { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.lk-card { min-width: 0; }
+/* the whole card is the link: one tap target, one tab stop */
+.lk-link { position: relative; height: 100%; display: flex; flex-direction: column; gap: 3px; padding: 6px 6px 8px; border-radius: 18px; color: var(--ink); }
+.lk-link:hover { text-decoration: none; }
+.lk-link:hover .lk-buy { filter: brightness(1.08); }
+.lk-thumb { display: block; aspect-ratio: 1; margin-bottom: 3px; border-radius: 13px; overflow: hidden; background: var(--island2); }
+.lk-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.lk-thumb-empty { display: grid; place-items: center; color: var(--soft); }
+.lk-thumb-empty svg { width: 38%; height: 38%; }
+.lk-name { min-height: 2.4em; padding-inline: 2px; font-size: 0.84rem; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.lk-from { padding-inline: 2px; color: var(--ink2); font-size: 0.72rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lk-buy { margin-top: auto; width: 100%; padding-block: 7px; }
+.lk-from { margin-bottom: 5px; }
+.lk-empty, .links-pc { padding: 22px; display: grid; gap: 8px; text-align: center; }
+.lk-empty h2, .links-pc h2 { font-size: 1.25rem; }
+.lk-empty p, .links-pc p { margin: 0; color: var(--ink2); font-size: 0.95rem; }
+.links-pc .btn { margin-top: 8px; }
+.links-pc { margin-top: 12px; }
+.links-disclosure { margin: 8px 0 0; padding: 14px 18px; border-radius: 18px; text-align: center; color: var(--ink-mid); font-size: 0.82rem; background: rgba(11, 12, 14, 0.62); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
+.links-preview { margin: 16px auto 0; padding: 8px 14px; border-radius: 12px; text-align: center; font-size: 0.82rem; font-weight: 600; color: #000; background: var(--warn); }
+/* pages without the tab bar (the English links page): no space reserved for it at the bottom */
+body:not(:has(> .tabbar)) { padding-bottom: 0; }
+body:not(:has(> .tabbar)) .foot { padding-bottom: max(24px, env(safe-area-inset-bottom)); }

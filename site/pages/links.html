@@ -1,0 +1,16 @@
+    <!-- LINK IN BIO (English, for YouTube Shorts + Instagram Reels viewers). The cards come from data/links.json,
+         built by tools/links_page.py: only items with a real Amazon link are shown. No JS, no 3D on this page. -->
+    <section class="section links">
+      <header class="section-head links-head">
+        <h1>Products from our videos</h1>
+        <p>Tap a product to see it on Amazon.</p>
+      </header>
+      <p class="links-note">As an Amazon Associate I earn from qualifying purchases.</p>
+{{links_list}}
+      <div class="tile links-pc">
+        <h2>Building a PC?</h2>
+        <p>Our free PC Builder checks part compatibility and suggests a full build for your budget (prices from Shopee Philippines).</p>
+        <a class="btn btn-glass btn-wide" href="{{root}}">Open the PC Builder</a>
+      </div>
+      <p class="links-disclosure">As an Amazon Associate I earn from qualifying purchases. <a href="{{root}}disclosure/">Affiliate disclosure</a></p>
+    </section>
