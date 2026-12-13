@@ -37,9 +37,11 @@ def is_amazon_url(url):
 
 
 def visible(items, preview=False):
-    """Items to show, newest first (ties keep the file's order)."""
+    """Items to show: pinned ("pin": true, the newest-made video) first, then newest date first
+    (ties keep the file's order)."""
     shown = items if preview else [i for i in items if is_amazon_url(i.get('amazonUrl'))]
-    return sorted(shown, key=lambda i: i.get('date', ''), reverse=True)
+    by_date = sorted(shown, key=lambda i: i.get('date', ''), reverse=True)
+    return sorted(by_date, key=lambda i: i.get('pin') is not True)
 
 
 def no_break_model_numbers(text):

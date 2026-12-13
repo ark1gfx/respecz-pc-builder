@@ -40,6 +40,16 @@ test('newest video first; same date keeps the file order', () => {
   assert.deepEqual(hrefs(html), ['https://amzn.to/b', 'https://amzn.to/a', 'https://amzn.to/c']);
 });
 
+test('a pinned item comes first, the rest stay newest first; a pinned item without a link stays hidden', () => {
+  const html = render([
+    item('old', '2026-12-17', 'https://amzn.to/old'),
+    { ...item('pinned', '2026-12-17', 'https://amzn.to/pinned'), pin: true },
+    item('later', '2027-01-02', 'https://amzn.to/later'),
+    { ...item('nolink', '2027-02-01', ''), pin: true },
+  ]);
+  assert.deepEqual(hrefs(html), ['https://amzn.to/pinned', 'https://amzn.to/later', 'https://amzn.to/old']);
+});
+
 test('no item with a link: "Links are coming soon", no buttons', () => {
   const html = render([item('a', '2026-12-13', ''), item('b', '2026-12-14', '')]);
   assert.ok(emptyShown(html));

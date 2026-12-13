@@ -110,5 +110,14 @@
     "category": "phone-accessory",
     "amazonUrl": "https://www.amazon.com/dp/B0DLGMHDH7?tag=resp3cz-20",
     "date": "2026-12-11"
+  },
+  {
+    "id": "iphone-17-pro-max",
+    "video": "Find My when the battery is dead",
+    "product": "iPhone 17 Pro Max",
+    "category": "phone",
+    "amazonUrl": "https://www.amazon.com/dp/B0FTCWXD9K?tag=resp3cz-20",
+    "date": "2026-12-17",
+    "pin": true
   }
 ]
