@@ -117,7 +117,15 @@
     "product": "iPhone 17 Pro Max",
     "category": "phone",
     "amazonUrl": "https://www.amazon.com/dp/B0FTCWXD9K?tag=resp3cz-20",
-    "date": "2026-12-17",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "anker-621-maggo",
+    "video": "iPhone Adaptive Power",
+    "product": "Anker 621 Magnetic Battery (MagGo) 5,000mAh",
+    "category": "power bank",
+    "amazonUrl": "https://www.amazon.com/dp/B0GGLNVRQK?tag=resp3cz-20",
+    "date": "2026-12-14",
     "pin": true
   }
 ]
