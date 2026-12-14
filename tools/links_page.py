@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Product grid for the English "link in bio" page (/links/), built from data/links.json by tools/pages.py.
 
-Rule: an item is shown only when its amazonUrl is an https link on amazon.com (or a subdomain) or amzn.to,
+Rule: an item is shown only when its amazonUrl is an https link on amazon.com (or a subdomain), amzn.to or link.amazon,
 so the live page never shows a dead button. Newest video first (date, ISO yyyy-mm-dd). No item with a link
 → a "Links are coming soon" note. preview=True shows every item with a fake '#preview' href, for review only.
 
@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-AMAZON_HOSTS = ('amazon.com', 'amzn.to')
+AMAZON_HOSTS = ('amazon.com', 'amzn.to', 'link.amazon')   # link.amazon = Amazon's own short links from the Associates app
 PREVIEW_HREF = '#preview'
 EAGER = 4   # the first images load at once; the rest lazily
 BOX = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" '

@@ -133,7 +133,15 @@
     "product": "DDPAI N4T Pro 4K 3-channel dash cam",
     "category": "car",
     "amazonUrl": "https://www.amazon.com/dp/B0HCSVX3K3?tag=resp3cz-20",
-    "date": "2026-12-19",
+    "date": "2026-12-19"
+  },
+  {
+    "id": "microwave-oven",
+    "video": "Cold center of the rice",
+    "product": "Microwave oven",
+    "category": "kitchen",
+    "amazonUrl": "https://link.amazon/B08TpZPwO",
+    "date": "2026-12-21",
     "pin": true
   }
 ]

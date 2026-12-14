@@ -18,7 +18,7 @@ function render(items, ...flags) {
 const hrefs = (html) => [...html.matchAll(/<a class="lk-link tile" href="([^"]*)"/g)].map((m) => m[1]);
 const emptyShown = (html) => html.includes('<div class="lk-empty tile">');
 
-test('only https links on amazon.com or amzn.to are shown; everything else is hidden', () => {
+test('only https links on amazon.com, amzn.to or link.amazon are shown; everything else is hidden', () => {
   const html = render([
     item('empty', '2026-12-01', ''),
     item('http', '2026-12-02', 'http://www.amazon.com/dp/X'),
@@ -28,10 +28,12 @@ test('only https links on amazon.com or amzn.to are shown; everything else is hi
     item('com', '2026-12-06', 'https://www.amazon.com/dp/X?tag=t-20'),
     item('bare', '2026-12-07', 'https://amazon.com/dp/Y'),
     item('short', '2026-12-08', 'https://amzn.to/abc'),
+    item('app', '2026-12-09', 'https://link.amazon/Abc'),
+    item('tldlookalike', '2026-12-10', 'https://link.amazon.example.net/Abc'),
   ]);
-  assert.deepEqual(hrefs(html), ['https://amzn.to/abc', 'https://amazon.com/dp/Y', 'https://www.amazon.com/dp/X?tag=t-20']);
-  for (const hidden of ['empty', 'http', 'lookalike', 'userinfo', 'other']) assert.ok(!html.includes(`Product ${hidden}<`), hidden);
-  assert.equal((html.match(/target="_blank" rel="sponsored noopener"/g) || []).length, 3);
+  assert.deepEqual(hrefs(html), ['https://link.amazon/Abc', 'https://amzn.to/abc', 'https://amazon.com/dp/Y', 'https://www.amazon.com/dp/X?tag=t-20']);
+  for (const hidden of ['empty', 'http', 'lookalike', 'userinfo', 'other', 'tldlookalike']) assert.ok(!html.includes(`Product ${hidden}<`), hidden);
+  assert.equal((html.match(/target="_blank" rel="sponsored noopener"/g) || []).length, 4);
   assert.ok(!emptyShown(html));
 });
 
