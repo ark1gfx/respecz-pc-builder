@@ -141,7 +141,15 @@
     "product": "Microwave oven",
     "category": "kitchen",
     "amazonUrl": "https://link.amazon/B08TpZPwO",
-    "date": "2026-12-21",
+    "date": "2026-12-21"
+  },
+  {
+    "id": "airpods-4-anc",
+    "video": "Noise cancelling",
+    "product": "Apple AirPods 4 with Active Noise Cancellation",
+    "category": "audio",
+    "amazonUrl": "https://link.amazon/B0iePithN",
+    "date": "2026-12-23",
     "pin": true
   }
 ]
