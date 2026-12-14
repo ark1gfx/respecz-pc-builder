@@ -125,7 +125,15 @@
     "product": "Anker 621 Magnetic Battery (MagGo) 5,000mAh",
     "category": "power bank",
     "amazonUrl": "https://www.amazon.com/dp/B0GGLNVRQK?tag=resp3cz-20",
-    "date": "2026-12-14",
+    "date": "2026-12-14"
+  },
+  {
+    "id": "ddpai-n4t-pro",
+    "video": "3D car camera view",
+    "product": "DDPAI N4T Pro 4K 3-channel dash cam",
+    "category": "car",
+    "amazonUrl": "https://www.amazon.com/dp/B0HCSVX3K3?tag=resp3cz-20",
+    "date": "2026-12-19",
     "pin": true
   }
 ]
