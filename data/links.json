@@ -149,7 +149,15 @@
     "product": "Apple AirPods 4 with Active Noise Cancellation",
     "category": "audio",
     "amazonUrl": "https://link.amazon/B0iePithN",
-    "date": "2026-12-23",
+    "date": "2026-12-23"
+  },
+  {
+    "id": "ecoflow-river-2",
+    "video": "3 solar setups",
+    "product": "EcoFlow RIVER 2 portable power station",
+    "category": "power",
+    "amazonUrl": "https://link.amazon/B064VsbYP",
+    "date": "2026-12-24",
     "pin": true
   }
 ]
